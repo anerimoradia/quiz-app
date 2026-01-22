@@ -1,14 +1,33 @@
 import { useState } from "react";
 import { questions } from "./data/questions";
+import QuizCard from "./components/QuizCard";
 
 function App() {
   const [quizState, setQuizState] = useState("start"); // start | in-progress | finished
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [score, setScore] = useState(0);
 
   const startQuiz = () => {
     setQuizState("in-progress");
     setCurrentIndex(0);
+    setScore(0);
   };
+
+  const handleAnswer = (selected) => {
+    const correct = questions[currentIndex].answer;
+
+    if(selected === correct){
+      setScore((prev) => prev + 1);
+    }
+
+    setTimeout(() => {
+      if(currentIndex + 1 < questions.length) {
+        setCurrentIndex((prev) => prev + 1);
+      } else {
+        setQuizState("finished");
+      }
+    }, 1000)
+  }
 
   return (
     <main style={{ padding: "2rem", fontFamily: "system-ui" }}>
