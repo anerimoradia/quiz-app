@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { questions } from "./data/questions";
 import QuizCard from "./components/QuizCard";
+import Results from "./components/Results";
 
 function App() {
   const [quizState, setQuizState] = useState("start"); // start | in-progress | finished
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
+  const [results, setResults] = useState([]);
 
   const startQuiz = () => {
     setQuizState("in-progress");
@@ -14,11 +16,22 @@ function App() {
   };
 
   const handleAnswer = (selected) => {
-    const correct = questions[currentIndex].answer;
+    const currentQuestion = questions[currentIndex];
+    const isCorrect = selected === currentQuestion.answer;
 
-    if(selected === correct){
+    if(isCorrect){
       setScore((prev) => prev + 1);
     }
+
+    setResults((prev) => [
+      ...prev,
+      {
+        question: currentQuestion.question,
+        correctAnswer: currentQuestion.answer,
+        userAnswer: selected,
+        isCorrect
+      }
+    ]);
 
     setTimeout(() => {
       if(currentIndex + 1 < questions.length) {
@@ -27,7 +40,7 @@ function App() {
         setQuizState("finished");
       }
     }, 1000)
-  }
+  };
 
   return (
     <main style={{ padding: "2rem", fontFamily: "system-ui" }}>
@@ -48,10 +61,11 @@ function App() {
       )}
 
       {quizState === "finished" && (
-        <section>
-          <h1>Quiz Finished</h1>
-          <p>Results screen coming soon.</p>
-        </section>
+        <Results
+          score={score}
+          total={questions.length}
+          results={results}
+          />
       )}
     </main>
   );

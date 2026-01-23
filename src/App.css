@@ -26,3 +26,23 @@
   background-color: #f44336 !important;
   color: white;
 }
+
+.results ul{
+  list-style: none;
+  padding: 0;
+}
+
+.results li {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.correct-item {
+  border-left: 6px solid #4caf50;
+}
+
+.incorrect-item {
+  border-left: 6px solid #f44336;
+}
