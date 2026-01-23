@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { questions } from "./data/questions";
 import QuizCard from "./components/QuizCard";
 import Results from "./components/Results";
@@ -8,18 +8,60 @@ function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [results, setResults] = useState([]);
+  const [timer, setTimer] = useState(60);
 
   const startQuiz = () => {
     setQuizState("in-progress");
     setCurrentIndex(0);
     setScore(0);
+    setResults([]);
+    setTimer(60);
   };
+
+  // TIMER LOGIC
+  
+  useEffect(() => {
+    if (quizState !== "in-progress") return;
+
+    if (timer === 0) {
+      // Time's up → penalty
+      setScore((prev) => prev - 1);
+
+      setResults((prev) => [
+        ...prev,
+        {
+          question: questions[currentIndex].question,
+          correctAnswer: questions[currentIndex].answer,
+          userAnswer: "⏳ Time ran out",
+          isCorrect: false
+        }
+      ]);
+
+      // Move to next question
+      if (currentIndex + 1 < questions.length) {
+        setCurrentIndex((prev) => prev + 1);
+        setTimer(60);
+      } else {
+        setQuizState("finished");
+      }
+
+      return;
+    }
+
+    const interval = setInterval(() => {
+      setTimer((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [timer, quizState, currentIndex]);
+
+  // HANDLE ANSWER
 
   const handleAnswer = (selected) => {
     const currentQuestion = questions[currentIndex];
     const isCorrect = selected === currentQuestion.answer;
 
-    if(isCorrect){
+    if (isCorrect) {
       setScore((prev) => prev + 1);
     }
 
@@ -34,12 +76,13 @@ function App() {
     ]);
 
     setTimeout(() => {
-      if(currentIndex + 1 < questions.length) {
+      if (currentIndex + 1 < questions.length) {
         setCurrentIndex((prev) => prev + 1);
+        setTimer(60); // reset timer on manual answer
       } else {
         setQuizState("finished");
       }
-    }, 1000)
+    }, 1000);
   };
 
   return (
@@ -53,11 +96,16 @@ function App() {
       )}
 
       {quizState === "in-progress" && (
-        <section>
-          <h2>Question {currentIndex + 1}</h2>
-          <p>{questions[currentIndex].question}</p>
-          <p style={{ opacity: 0.5 }}>(Answer UI coming next step)</p>
-        </section>
+        <>
+          <div style={{ marginBottom: "1rem", fontSize: "1.2rem" }}>
+            ⏱️ Time left: {timer}s
+          </div>
+
+          <QuizCard
+            question={questions[currentIndex]}
+            onAnswer={handleAnswer}
+          />
+        </>
       )}
 
       {quizState === "finished" && (
@@ -65,7 +113,7 @@ function App() {
           score={score}
           total={questions.length}
           results={results}
-          />
+        />
       )}
     </main>
   );
