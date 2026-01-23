@@ -19,14 +19,14 @@ function QuizCard({ question, onAnswer }) {
 
     return(
         <div className="quiz-card">
-            <h2>{question.question}</h2>
+            <h2 className="question">{question.question}</h2>
             <div className = "options">
                 {question.options.map((option) => (
                     <button
-                    key={option}
-                    className={getButtonClass(option)}
-                    disabled={!!selected}
-                    onClick={() => handleClick(option)}
+                        key={option}
+                        className={`option-btn ${getButtonClass(optbion)}`}
+                        disabled={!!selected}
+                        onClick={() => handleClick(option)}
                     >
                         {option}
                     </button>
