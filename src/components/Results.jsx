@@ -17,6 +17,9 @@ function Results({ score, total, results }) {
                     </li>
                 ))}
             </ul>
+            <button className="restart-btn" onClick={onRestart}>
+                Restart Quiz
+            </button>
         </div>
     );
 }

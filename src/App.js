@@ -115,6 +115,12 @@ function App() {
           results={results}
         />
       )}
+      <Results
+        score={score}
+        total={questions.length}
+        results={results}
+        onRestart={startQuiz}
+        />
     </main>
   );
 }
