@@ -1,4 +1,4 @@
-function Results({ score, total, results }) {
+function Results({ score, total, results, onRestart }) {
     return (
         <div className="results">
             <h1>Quiz Finished</h1>

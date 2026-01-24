@@ -3,6 +3,10 @@ import { useState, useEffect } from "react";
 function QuizCard({ question, onAnswer }) {
     const [selected, setSelected] = useState(null);
 
+    useEffect(() => {
+        setSelected(null);
+    }, [question]);
+
     const handleClick = (option) => {
         setSelected(option);
         onAnswer(option);
@@ -24,7 +28,7 @@ function QuizCard({ question, onAnswer }) {
                 {question.options.map((option) => (
                     <button
                         key={option}
-                        className={`option-btn ${getButtonClass(optbion)}`}
+                        className={`option-btn ${getButtonClass(option)}`}
                         disabled={!!selected}
                         onClick={() => handleClick(option)}
                     >
