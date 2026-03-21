@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { questions } from "./data/questions";
 import QuizCard from "./components/QuizCard";
 import Results from "./components/Results";
+import "./App.css";
 
 function App() {
   const [quizState, setQuizState] = useState("start"); // start | in-progress | finished
@@ -88,7 +89,7 @@ function App() {
   return (
     <main style={{ padding: "2rem", fontFamily: "system-ui" }}>
       {quizState === "start" && (
-        <section>
+        <section className="start-screen">
           <h1>Quiz App</h1>
           <p>Test your JavaScript knowledge with this quick quiz.</p>
           <button onClick={startQuiz}>Start Quiz</button>
@@ -113,14 +114,9 @@ function App() {
           score={score}
           total={questions.length}
           results={results}
+          onRestart={startQuiz}
         />
       )}
-      <Results
-        score={score}
-        total={questions.length}
-        results={results}
-        onRestart={startQuiz}
-        />
     </main>
   );
 }

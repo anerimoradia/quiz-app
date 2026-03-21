@@ -1,6 +1,6 @@
 function Results({ score, total, results, onRestart }) {
     return (
-        <div className="results">
+        <div className="results-card">
             <h1>Quiz Finished</h1>
             <p>Your Score: {score} / {total} </p>
 

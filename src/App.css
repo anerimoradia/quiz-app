@@ -1,3 +1,60 @@
+.main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.start-screen{
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  max-width: 600px;
+  margin: 4rem auto;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+.start-screen h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.start-screen p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: #555;
+}
+
+.start-screen button {
+  padding: 0.9rem 1.4rem;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  border: none;
+  background: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.start-screen button:hover {
+  background: #005fcc;
+  transform: translateY(-2px);
+}
+
+.section, .quiz-card, .results {
+  animation: fadeIn 0.4s ease;
+}
+
+.timer{ 
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #ff5722;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
 .quiz-card {
   background: #ffffff;
   padding: 2rem;
@@ -6,6 +63,12 @@
   margin: 0 auto;
   box-shadow: 0 8px 24px rgba(0,0,0,0.08);
   animation: fadeIn 0.4s ease;
+}
+
+.quiz-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
 }
 
 .question {
@@ -69,6 +132,36 @@
   border-radius: 12px;
   border-left: 6px solid #ddd;
 }
+
+.results-card {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  max-width: 700px;
+  margin: 3rem auto;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+.results-card h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.results-card p {
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.results-card h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
 
 .correct-item {
   border-left: 6px solid #4caf50;
